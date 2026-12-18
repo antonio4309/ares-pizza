@@ -1,0 +1,6 @@
+assets-src/
+screenshots/
+process-assets.py
+.DS_Store
+.vercel
+assets/*.webp

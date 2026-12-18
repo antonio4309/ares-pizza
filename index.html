@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARES PIZZA — Make It Yours</title>
+<meta name="description" content="Ares Pizza interactive builder. Hand-stretched. Oven-fired. Made your way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/dough.svg">
+<link rel="preload" as="image" href="assets/sauce.svg">
+<link rel="preload" as="image" href="assets/bowl-sauce.svg">
+<link rel="preload" as="image" href="assets/bowl-mozzarella.svg">
+<link rel="preload" as="image" href="assets/bowl-pepperoni.svg">
+<link rel="preload" as="image" href="assets/bowl-mushrooms.svg">
+<link rel="preload" as="image" href="assets/bowl-basil.svg">
+</head>
+<body>
+<main class="stage" id="stage" data-state="closed">
+  <div class="props" aria-hidden="true">
+    <div class="flour f1"></div><div class="flour f2"></div><div class="flour f3"></div>
+    <div class="glove">
+      <svg viewBox="0 0 100 120" focusable="false"><path d="M30 118 L30 62 C22 58 14 48 16 38 C17 30 26 28 30 36 L30 18 C30 10 40 9 41 17 L42 34 L44 12 C45 4 55 4 56 12 L57 34 L59 15 C60 7 70 8 70 16 L70 38 L73 24 C75 16 84 18 83 27 C81 48 78 66 76 84 L78 118 Z"/></svg>
+    </div>
+    <div class="cloth"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="assets/ares-symbol.svg" alt="">
+      <div class="brand-text">
+        <span class="wordmark">ARES <em>PIZZA</em></span>
+        <span class="brand-sub">OVEN · FIRED</span>
+      </div>
+    </div>
+    <div class="note-card">Hand-stretched. Oven-fired.<br>Made your way.</div>
+    <div class="your-pill">Your pizza <span class="pill-count" id="pillCount">0</span></div>
+  </header>
+
+  <h1 class="headline" id="headline">Fired bold.</h1>
+  <p class="subline" id="subline">Tap the box to start your order.</p>
+
+  <section class="box-wrap" aria-label="Ares Pizza box">
+    <div class="timer" id="timer" aria-hidden="true">
+      <div class="timer-dial">
+        <span class="tick t0"></span><span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span>
+        <span class="timer-hand" id="timerHand"></span><span class="timer-pin"></span>
+      </div>
+      <div class="timer-label"><span>In the oven</span><strong id="timerCount">00:60</strong></div>
+    </div>
+
+    <div class="box" id="box">
+      <div class="box-inside">
+        <div class="parchment"></div>
+        <div class="pizza-scene" id="pizzaScene">
+          <svg class="steam" viewBox="0 0 160 90" aria-hidden="true" focusable="false">
+            <path d="M45 85 C35 65 55 55 45 35 C37 20 48 12 45 2"/>
+            <path d="M82 88 C72 66 94 56 82 34 C73 18 86 10 82 0"/>
+            <path d="M118 85 C109 65 128 55 118 35 C110 20 121 12 118 2"/>
+          </svg>
+          <div class="drop-ring" aria-hidden="true"></div>
+          <div class="pizza" id="pizza">
+            <img class="dough-img" src="assets/dough.svg" alt="" draggable="false">
+            <img class="sauce-img" src="assets/sauce.svg" alt="" draggable="false">
+            <div class="layer pieces" data-layer="mozzarella"></div>
+            <div class="layer pieces" data-layer="pepperoni"></div>
+            <div class="layer pieces" data-layer="mushrooms"></div>
+            <div class="layer pieces" data-layer="basil"></div>
+            <div class="bake-glow" aria-hidden="true"></div>
+            <img class="baked-img" src="assets/baked.svg" alt="" draggable="false">
+          </div>
+        </div>
+      </div>
+
+      <button class="lid" id="lid" type="button" aria-label="Open the Ares Pizza box and start your order">
+        <span class="lid-face lid-front">
+          <span class="lid-meander" aria-hidden="true"></span>
+          <img class="lid-mark" src="assets/ares-symbol.svg" alt="">
+          <span class="lid-wordmark">ARES <em>PIZZA</em></span>
+          <span class="lid-tag">Fired bold.</span>
+          <span class="lid-cta">START YOUR ORDER</span>
+          <span class="lid-meander lid-meander-bottom" aria-hidden="true"></span>
+        </span>
+        <span class="lid-face lid-back" aria-hidden="true">
+          <img class="lid-back-mark" src="assets/ares-symbol.svg" alt="">
+          <span class="lid-meander lid-meander-bottom"></span>
+        </span>
+      </button>
+      <div class="box-front" aria-hidden="true"><span class="box-notch"></span></div>
+    </div>
+  </section>
+
+  <nav class="rail" id="rail" aria-label="Drag toppings onto your pizza"></nav>
+
+  <section class="receipt" id="receipt" aria-label="Your order receipt">
+    <div class="receipt-paper">
+      <div class="receipt-head">
+        <img src="assets/ares-symbol.svg" alt="">
+        <div><strong>ARES PIZZA</strong><span>Your masterpiece</span></div>
+        <em>Demo — sample prices</em>
+      </div>
+      <ul class="receipt-lines" id="receiptLines"></ul>
+      <div class="receipt-total"><span>Total</span><strong id="totalEl">£0.00</strong></div>
+      <button class="oven-btn" id="ovenBtn" type="button" disabled>Drag a topping on first</button>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="closed-foot" aria-hidden="true">
+    <div class="steps">
+      <div class="step"><b>1</b>Open the box</div>
+      <div class="step"><b>2</b>Drag your toppings on</div>
+      <div class="step"><b>3</b>Into the oven</div>
+    </div>
+    <div class="foot-meander"></div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
